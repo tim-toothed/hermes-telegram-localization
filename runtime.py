@@ -15,6 +15,7 @@ from .file_mutation_localization import translate_file_mutation_footer
 from .ingress_refusal_localization import translate_ingress_refusal
 from .model_switch_localization import translate_model_switch_card
 from .runtime_status_localization import translate_runtime_status
+from .system_notice_localization import translate_system_notice
 from .translator import Catalog, TranslationResult
 
 
@@ -159,6 +160,7 @@ class RuntimeState:
             translated_recovery = translate_delivery_recovery_notice(text)
             translated_model_card = translate_model_switch_card(text)
             translated_runtime_status = translate_runtime_status(text)
+            translated_system_notice = translate_system_notice(text)
             translated_account_usage = translate_account_usage_envelope(text)
             if translated_account_usage != text:
                 # The account parser removes ambiguous English account lines first;
@@ -180,6 +182,15 @@ class RuntimeState:
                     ),
                     source_file="agent/account_usage.py,gateway/slash_commands.py",
                     family="account_usage",
+                    variables={},
+                )
+            elif translated_system_notice != text:
+                result = TranslationResult(
+                    text=translated_system_notice,
+                    status="translated",
+                    rule_id="system_notice.structured",
+                    source_file="hermes_cli/model_selection_guards.py,cron/runner.py",
+                    family="runtime_warning",
                     variables={},
                 )
             elif translated_background != text:
