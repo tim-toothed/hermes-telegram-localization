@@ -81,6 +81,16 @@ _TOOL_LIST_RE = re.compile(rf"^{_TOOL_LIST}$")
 _HEARTBEAT = re.compile(
     r"^⏳ Working — (?P<minutes>[0-9]+) min(?: — (?P<detail>.*))?$"
 )
+_SESSION_LEASE_WAIT = re.compile(
+    r"^⏳ Still waiting for the other Hermes process on this session \((?P<seconds>[0-9]+)s\)\.\.\.$"
+)
+
+_SESSION_LEASE_EXACT = {
+    "⏳ Another Hermes process is using this session; waiting for it to finish before starting your turn...":
+        "⏳ Этот чат сейчас обрабатывает другой процесс. Начну работу, когда он освободится...",
+    "Session is free; loading the latest transcript...":
+        "Чат освободился; загружаю последние сообщения...",
+}
 
 _FALLBACK_REASONS = {
     "authentication failed": "ошибка авторизации",
@@ -264,6 +274,15 @@ _BUSY_PATTERNS: tuple[tuple[str, str], ...] = (
 
 def translate_runtime_status(text: str) -> str:
     """Translate known heartbeat/busy envelopes and fail open for all other text."""
+    lease_exact = _SESSION_LEASE_EXACT.get(text)
+    if lease_exact is not None:
+        return lease_exact
+    lease_wait = _SESSION_LEASE_WAIT.fullmatch(text)
+    if lease_wait:
+        return (
+            "⏳ Другой процесс всё ещё обрабатывает этот чат "
+            f"({lease_wait['seconds']} с); ожидаю освобождения..."
+        )
     translated_model_fallback = translate_model_fallback_notice(text)
     if translated_model_fallback != text:
         return translated_model_fallback
