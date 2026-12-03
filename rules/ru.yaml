@@ -306,7 +306,7 @@ groups:
     - id: runtime_warning.cron_generic_023
       family: runtime_warning
       from: '⚠️ Cron ''{job_name}'' failed: {error}. See the full run with `hermes cron runs {job_id}` (output saved under {output_dir}); run it again with `hermes cron run {job_id}`, edit it with `hermes cron edit {job_id}`, or pause it with `hermes cron pause {job_id}`.'
-      to: '⚠️ Плановая задача «{job_name}» завершилась ошибкой: {error}. Попросите REDD показать подробности, изменить задачу или приостановить её.'
+      to: '⚠️ Плановая задача «{job_name}» завершилась ошибкой: {error}. Попросите агента показать подробности, изменить задачу или приостановить её.'
       placeholders:
         job_name: .+?
         error: .+?
@@ -1641,7 +1641,7 @@ groups:
 
         This job has failed {streak} times in a row. Fix its prompt/config or pause it with `hermes cron pause {job_ref}`;
         resume/remove are also available.'
-      to: 'Эта задача завершилась ошибкой {streak} раз подряд. Попросите REDD изменить её настройки, приостановить или удалить задачу.'
+      to: 'Эта задача завершилась ошибкой {streak} раз подряд. Попросите агента изменить её настройки, приостановить или удалить задачу.'
       placeholders:
         streak: .*?
         job_ref: .*?
@@ -1719,7 +1719,7 @@ groups:
     - id: locale.gateway.model.err_skew
       family: locale.gateway.model
       from: 'This gateway is running code from {boot_rev} but the checkout on disk is now {disk_rev}. Switching models would risk a stale-module crash — restart the gateway to load the new code: hermes gateway restart'
-      to: Код агента обновлён, но сервис продолжает работать на предыдущей версии. Смена модели временно недоступна. Попросите REDD применить обновление.
+      to: Код агента обновлён, но сервис продолжает работать на предыдущей версии. Смена модели временно недоступна. Попросите агента применить обновление.
       placeholders:
         boot_rev: '[0-9a-f]+'
         disk_rev: '[0-9a-f]+'
@@ -2354,7 +2354,7 @@ groups:
     - id: locale.gateway.kanban.truncated_suffix
       family: locale.gateway.kanban
       from: … (truncated; use `hermes kanban …` in your terminal for full output)
-      to: '… (сокращено; попросите REDD показать продолжение)'
+      to: '… (сокращено; попросите агента показать продолжение)'
     - id: locale.gateway.kanban.no_output
       family: locale.gateway.kanban
       from: (no output)
@@ -3904,7 +3904,7 @@ groups:
       from: 'The **{skill_name}** skill is disabled for {plat}.
 
         Enable it with: `hermes skills config`'
-      to: 'Навык **{skill_name}** отключён для {plat}. Попросите REDD включить его.'
+      to: 'Навык **{skill_name}** отключён для {plat}. Попросите агента включить его.'
       placeholders:
         skill_name: .+?
         plat: .+?
@@ -3913,7 +3913,7 @@ groups:
       from: 'The **{value}** skill(s) in this stacked invocation are disabled for {plat}.
 
         Enable them with: `hermes skills config`'
-      to: 'Навыки **{value}** отключены для {plat}. Попросите REDD включить их.'
+      to: 'Навыки **{value}** отключены для {plat}. Попросите агента включить их.'
       placeholders:
         value: .+?
         plat: .+?
@@ -4084,7 +4084,7 @@ groups:
       from: 'The **{command_name}** skill is installed but disabled.
 
         Enable it with: `hermes skills config`'
-      to: 'Навык **{command_name}** установлен, но отключён. Попросите REDD включить его.'
+      to: 'Навык **{command_name}** установлен, но отключён. Попросите агента включить его.'
       placeholders:
         command_name: .+?
     - id: hardcoded.gateway.run.3487
@@ -4092,7 +4092,7 @@ groups:
       from: 'The **{command_name}** skill is available but not installed.
 
         Install it with: `hermes skills install {install_path}`'
-      to: 'Навык **{command_name}** доступен, но не установлен. Попросите REDD установить его.'
+      to: 'Навык **{command_name}** доступен, но не установлен. Попросите агента установить его.'
       placeholders:
         command_name: .+?
         install_path: .+?
@@ -4304,7 +4304,7 @@ groups:
 
         Fires as a normal turn whenever this session is idle and the interval has elapsed. Lives while the gateway runs —
         use `hermes cron` for durable schedules.'
-      to: '♥ Периодическая проверка настроена и действует, пока работает сервис. Для постоянного расписания попросите REDD создать плановую задачу.'
+      to: '♥ Периодическая проверка настроена и действует, пока работает сервис. Для постоянного расписания попросите агента создать плановую задачу.'
       placeholders:
         value: .+?
         prompt: .*?
