@@ -22,9 +22,36 @@ _CRON_WORKDIR_LOCK = re.compile(
     r"Full details saved in cron output\.$"
 )
 
+_CRON_INTERRUPTED_RU = re.compile(
+    r"^⚠️ Запланированная задача '(?P<job>[^']+)' была прервана, потому что Hermes "
+    r"(?P<action>завершает работу|перезапускается); результата в этом запуске нет\. "
+    r"Она выполнится снова по расписанию, либо запустите её сейчас командой "
+    r"`?hermes cron run (?P=job)`?, когда Hermes вернётся\.$"
+)
+
+_CRON_INTERRUPTED_EN = re.compile(
+    r"^⚠️ Scheduled job '(?P<job>[^']+)' was cut short because Hermes is "
+    r"(?P<action>shutting down|restarting); no result this run\. It will run again on schedule, "
+    r"or run it now with `hermes cron run (?P=job)` once Hermes is back\.$"
+)
+
 
 def translate_system_notice(text: str) -> str:
     """Translate known complete notices while preserving all dynamic identifiers."""
+    interrupted = _CRON_INTERRUPTED_RU.fullmatch(text) or _CRON_INTERRUPTED_EN.fullmatch(text)
+    if interrupted is not None:
+        action = interrupted['action']
+        state = (
+            "сервис завершает работу"
+            if action in {"завершает работу", "shutting down"}
+            else "сервис перезапускается"
+        )
+        return (
+            f"⚠️ Плановая задача «{interrupted['job']}» прервана: {state}. "
+            "Результат этого запуска не сформирован. Задача выполнится снова по расписанию. "
+            "Чтобы запустить её раньше, попросите REDD сделать это после восстановления сервиса."
+        )
+
     match = _CONTEXT_SWITCH.fullmatch(text)
     if match is not None:
         return (
