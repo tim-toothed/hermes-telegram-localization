@@ -2085,14 +2085,7 @@ groups:
       family: locale.gateway.debug
       from: ⏱ Pastes will auto-delete in 6 hours.
       to: ⏱ Вставки автоматически удалятся через 6 часов.
-    - id: locale.gateway.debug.full_logs_hint
-      family: locale.gateway.debug
-      from: For full log uploads, use `hermes debug share` from the CLI.
-      to: 'Для обращения в поддержку попросите REDD подготовить диагностические данные.'
-    - id: locale.gateway.debug.share_hint
-      family: locale.gateway.debug
-      from: Share these links with the Hermes team for support.
-      to: Поделитесь этими ссылками с командой Hermes для получения поддержки.
+
     - id: locale.gateway.deny.stale
       family: locale.gateway.deny
       from: ❌ Command denied (approval was stale).

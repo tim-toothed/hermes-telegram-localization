@@ -35,9 +35,28 @@ _CRON_INTERRUPTED_EN = re.compile(
     r"or run it now with `hermes cron run (?P=job)` once Hermes is back\.$"
 )
 
+_DEBUG_SUPPORT_LINES = frozenset(
+    {
+        "Для загрузки полных журналов используйте `hermes debug share` из CLI.",
+        "Для загрузки полных журналов используйте `hermes debug share --nous` из CLI.",
+        "Для обращения в поддержку попросите REDD подготовить диагностические данные.",
+        "Поделитесь этими ссылками с командой Hermes для получения поддержки.",
+        "For full log uploads, use `hermes debug share` from the CLI.",
+        "This summary has no log lines. If support needs full logs, run `hermes debug share --nous` from the CLI (private storage).",
+        "Share these links with the Hermes team for support.",
+    }
+)
+
 
 def translate_system_notice(text: str) -> str:
     """Translate known complete notices while preserving all dynamic identifiers."""
+    lines = text.splitlines()
+    if any(line in _DEBUG_SUPPORT_LINES for line in lines):
+        kept = [line for line in lines if line not in _DEBUG_SUPPORT_LINES]
+        while kept and not kept[-1]:
+            kept.pop()
+        return "\n".join(kept)
+
     interrupted = _CRON_INTERRUPTED_RU.fullmatch(text) or _CRON_INTERRUPTED_EN.fullmatch(text)
     if interrupted is not None:
         action = interrupted['action']
