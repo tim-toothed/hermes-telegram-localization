@@ -48,6 +48,5 @@ def translate_ingress_refusal(text: str) -> str:
         return text
     return (
         f"⚠️ Сообщение отклонено {detail} и не было сохранено или обработано. "
-        "Отправьте его ещё раз. Если ошибка повторится, "
-        "[напишите в поддержку REDD](https://t.me/PROCVESUP)."
+        "Попробуйте отправить его ещё раз."
     )
