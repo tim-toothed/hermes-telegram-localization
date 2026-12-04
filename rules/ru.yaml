@@ -303,6 +303,11 @@ groups:
       family: runtime_warning
       from: The fallback chain was exhausted or unavailable.
       to: Цепочка резервных провайдеров исчерпана или недоступна.
+    - id: runtime_warning.cron_reason_interrupted
+      family: runtime_warning
+      from: interrupted
+      to: выполнение прервано
+      boundaries: [telegram.transport]
     - id: runtime_warning.cron_generic_023
       family: runtime_warning
       from: '⚠️ Cron ''{job_name}'' failed: {error}. See the full run with `hermes cron runs {job_id}` (output saved under {output_dir}); run it again with `hermes cron run {job_id}`, edit it with `hermes cron edit {job_id}`, or pause it with `hermes cron pause {job_id}`.'
@@ -318,7 +323,7 @@ groups:
       to: '⚠️ Задача Cron «{job_name}» завершилась ошибкой: {error}'
       placeholders:
         job_name: .+?
-        error: .+?
+        error: '(?!.*\. See the full run with ).+?'
     - id: runtime_warning.cron_missing_skills
       family: runtime_warning
       from: '⚠️ Skills were not found and were skipped: {skills}'
