@@ -1640,6 +1640,13 @@ groups:
         ⚠️ Не удалось сохранить настройку: `config.yaml` недоступен для записи. При следующем запуске `/clear`, `/new`
         или `/undo` подтверждение появится снова. Чтобы отключить его постоянно, задайте `approvals.destructive_slash_confirm:
         false` в `config.yaml`.'
+    - id: runtime_warning.cron_failure_nudge_runs
+      family: runtime_warning
+      from: 'This job has failed {streak} runs in a row — worth a review. Fix its prompt/config, or pause it with `hermes cron pause {job_ref}` (resume/remove also available) to stop the noise.'
+      to: 'Эта задача завершилась ошибкой {streak} раз подряд. Попросите агента изменить её настройки, приостановить или удалить задачу.'
+      placeholders:
+        streak: '[0-9]+'
+        job_ref: .+?
     - id: locale.runtime_warning.cron_failure_nudge
       family: locale.runtime_warning
       from: '

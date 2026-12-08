@@ -173,6 +173,21 @@ class Catalog:
         return self._translated(rule, variables)
 
     def translate(self, text: str, boundary: str | None = None) -> TranslationResult:
+        # Cron appends its failure-streak notice after the complete failure card.
+        # Translate the two envelopes independently before a broad error placeholder
+        # can swallow the appended notice as raw error text.
+        if text.startswith("⚠️ Cron '") and "\nThis job has failed " in text:
+            body, marker, tail = text.partition("\nThis job has failed ")
+            first = self.translate(body, boundary=boundary)
+            last = self._translate_exact("This job has failed " + tail, boundary=boundary)
+            if first.status == "translated" and last.status == "translated":
+                return TranslationResult(
+                    text=first.text + "\n" + last.text,
+                    status="translated",
+                    rule_id="runtime_warning.cron_composite",
+                    source_file="cron/scheduler.py", family="runtime_warning",
+                    variables={},
+                )
         exact = self._translate_exact(text, boundary=boundary)
         if exact.status != "passthrough" or "\n" not in text:
             return exact
