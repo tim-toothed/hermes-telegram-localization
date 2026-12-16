@@ -107,12 +107,11 @@ class RuntimeState:
         """Translate only recognized Hermes-owned fragments inside a final reply."""
         if not isinstance(text, str):
             return text, False
-        cron = self.catalog.translate(text, boundary="telegram.transport")
-        if (
-            cron.status == "translated"
-            and cron.rule_id == "locale.cron.delivery.wrapper"
+        system = self.catalog.translate(text, boundary="telegram.transport")
+        if system.status == "translated" and (
+            system.rule_id == "locale.cron.delivery.wrapper" or system.family == "ingress"
         ):
-            return cron.text, True
+            return system.text, True
         file_mutation = _safe_transform(translate_file_mutation_footer, text)
         if file_mutation != text:
             return file_mutation, True

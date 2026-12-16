@@ -1,6 +1,41 @@
 version: 0.2.0-d2
 locale: ru
 groups:
+  gateway.session_ingress.py:
+    source_file: gateway/session_ingress.py
+    rules:
+    - id: ingress.queue_full
+      family: ingress
+      from: '⏳ Too many messages are already waiting in this conversation; send this again after the current reply.'
+      to: '⏳ Очередь сообщений в этом диалоге заполнена. Отправь сообщение ещё раз после текущего ответа.'
+    - id: ingress.already_admitted
+      family: ingress
+      from: '⚠️ Hermes already received a different message under this message id, so this version was not saved. Send it again as a new message to continue.'
+      to: '⚠️ Hermes уже получил другое сообщение с таким же идентификатором. Эта версия не сохранена. Отправь её отдельным сообщением.'
+    - id: ingress.dropped
+      family: ingress
+      from: '⚠️ Hermes did not answer this message ({reason}): the conversation it was queued for moved, so it was dropped. Send it again to continue.'
+      to: '⚠️ Сообщение осталось без ответа ({reason}): диалог сменился, и сообщение удалено из очереди. Отправь его ещё раз.'
+      placeholders:
+        reason: '[^\r\n()]+'
+    - id: ingress.restarting
+      family: ingress
+      from: '⏳ Hermes is restarting — your message is saved and will be answered when it is back.'
+      to: '⏳ Hermes перезапускается — сообщение сохранено. Ответ придёт после перезапуска.'
+    - id: ingress.busy
+      family: ingress
+      from: '⏳ Your message is saved and will be answered when the work running in this conversation finishes.'
+      to: '⏳ Сообщение сохранено. Ответ придёт после завершения текущей работы в этом диалоге.'
+    - id: ingress.unknown_execution
+      family: ingress
+      from: '⏸️ This conversation is paused: a previous turn did not finish when Hermes restarted, and only you know whether to send it again. Your message is saved. Send /discard to drop the lost turn and continue (it is not re-run), or /reset to start a fresh conversation.'
+      to: '⏸️ Диалог приостановлен: предыдущий ход не завершился до перезапуска Hermes. Только ты можешь решить, нужно ли отправить его заново. Твоё сообщение сохранено. Отправь /discard, чтобы отбросить незавершённый ход и продолжить без его повторного выполнения, или /reset, чтобы начать новый диалог.'
+    - id: ingress.reauthorization
+      family: ingress
+      from: '⏸️ This conversation is paused: a queued message could not be re-authorized ({reason}). Your message is saved but will not be answered here. Send /reset to start a fresh conversation, or ask the operator to resume this one.'
+      to: '⏸️ Диалог приостановлен: не удалось повторно проверить разрешение на обработку сообщения из очереди ({reason}). Твоё сообщение сохранено, но ответа в этом диалоге не будет. Отправь /reset, чтобы начать новый диалог, или попроси администратора возобновить этот.'
+      placeholders:
+        reason: '[^\n]+'
   agent.account.usage.py:
     source_file: agent/account_usage.py
     rules:
